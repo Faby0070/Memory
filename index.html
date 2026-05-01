@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Memory Card Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Memory Card Game</h1>
+      </header>
+
+      <main class="app-main">
+        <section id="menu-screen" class="screen active">
+          <div class="menu-layout">
+            <div class="card panel">
+              <h2>Start Game</h2>
+
+              <form id="settings-form">
+                <div class="field-group">
+                  <label for="difficulty">Difficulty</label>
+                  <select id="difficulty" name="difficulty">
+                    <option value="easy">Easy (4 x 3)</option>
+                    <option value="medium">Medium (4 x 4)</option>
+                    <option value="hard">Hard (6 x 4)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="theme">Card Theme</label>
+                  <select id="theme" name="theme">
+                    <option value="symbols">Symbols</option>
+                    <option value="numbers">Numbers</option>
+                    <option value="letters">Letters</option>
+                  </select>
+                </div>
+
+                <div class="field-group field-inline">
+                  <label>
+                    <input type="checkbox" id="timerEnabled" checked />
+                    Enable timer
+                  </label>
+
+                  <label>
+                    <input type="checkbox" id="showHints" />
+                    Quick preview at start
+                  </label>
+                </div>
+
+                <div class="field-group field-inline">
+                  <label>
+                    <input type="checkbox" id="soundEnabled" checked />
+                    Sound effects
+                  </label>
+
+                  <label>
+                    <input type="checkbox" id="animationsEnabled" checked />
+                    Enhanced animations
+                  </label>
+                </div>
+
+                <div class="field-group">
+                  <label for="timeLimit">Time limit (seconds)</label>
+                  <input
+                    type="number"
+                    id="timeLimit"
+                    min="20"
+                    max="600"
+                    step="10"
+                    value="120"
+                  />
+                  <small>Used only when timer is enabled.</small>
+                </div>
+
+                <button type="submit" class="btn primary">Start</button>
+              </form>
+            </div>
+
+            <div class="card panel history-panel">
+              <h2>Game History</h2>
+              <p class="history-subtitle">
+                Last games played on this device.
+              </p>
+              <div id="history-list" class="history-list">
+                <p class="history-empty">No games played yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="game-screen" class="screen">
+          <div class="top-bar">
+            <button id="back-to-menu" class="btn ghost">&larr; Menu</button>
+
+            <div class="status">
+              <div class="status-item">
+                <span class="label">Moves:</span>
+                <span id="moves" class="value">0</span>
+              </div>
+              <div class="status-item">
+                <span class="label">Matches:</span>
+                <span id="matches" class="value">0</span>
+              </div>
+              <div class="status-item">
+                <span class="label">Time:</span>
+                <span id="time" class="value">0s</span>
+              </div>
+            </div>
+
+            <button id="restart" class="btn secondary">Restart</button>
+          </div>
+
+          <div id="grid" class="grid"></div>
+        </section>
+
+        <section id="result-modal" class="modal hidden">
+          <div class="modal-content card">
+            <h2 id="result-title">You win!</h2>
+            <p id="result-message"></p>
+
+            <div class="modal-actions">
+              <button id="play-again" class="btn primary">Play again</button>
+              <button id="change-settings" class="btn ghost">
+                Change settings
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
